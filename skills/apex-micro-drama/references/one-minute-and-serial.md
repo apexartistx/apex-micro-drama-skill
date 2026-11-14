@@ -37,7 +37,7 @@ When producing an exact 60-second screenplay, estimate timing from **spoken dial
 - **Episode:** coherent story unit for audience distribution; may contain one or many model-generated shots/clips.
 - **Generation clip:** technical unit based on model/tool capacity; may last 4, 8, 10, 15, 30 seconds, etc. Only use actual supported durations of the selected model; don't assume any fixed generation cap.
 - **Continuity:** shots in the same interaction should inherit true end state, geography and performance across cuts. One story episode does not require one continuous AI render.
-- **Speech budget:** fill each generated clip by spoken length (about 2.5 words per second, roughly two-thirds speech in a dialogue clip); see `continuity-and-production.md` §6a. Under-filled clips get padded with silence.
+- **Speech budget:** estimate dialogue from spoken length (about 2.5 words per second, roughly two-thirds speech as a starting point); see `continuity-and-production.md` §6a. Preserve intentional silence, avoid filler and verify actual performance timing.
 - **Assembly:** after assembling clips, measure runtime, inspect voice synchronization, jump cuts, response timing, emotional progression and the 60-second boundary.
 
 ## D. Microbeat method
