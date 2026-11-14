@@ -11,7 +11,7 @@ Version **2.1.1** — the Apex Artist instruction skill for dramatic storytellin
 
 ## Use
 
-- **Claude:** upload the `skills/apex-micro-drama` folder as a skill in Claude's settings (or place it in your Claude Code skills directory), keeping the `references` folder alongside `SKILL.md`. Start a new chat for discovery.
+- **Claude:** ZIP the `skills/apex-micro-drama` folder, preserving `SKILL.md` and its `references` and `agents` subdirectories, then upload the ZIP through Customize > Skills > Create skill > Upload a skill and enable it. For a local Claude Code installation, place the complete folder in your Claude Code skills directory. Start a new session if needed for discovery.
 - **Codex:** copy the complete `skills/apex-micro-drama` directory into your Codex skills directory, retaining its references and agents subdirectories. Start a fresh session if needed for discovery.
 - **ChatGPT:** install the plugin, or attach `SKILL.md` with the references it needs.
 
