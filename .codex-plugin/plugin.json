@@ -1,0 +1,30 @@
+{
+  "author": {
+    "email": "apexartistx@gmail.com",
+    "name": "Apex Artist"
+  },
+  "description": "Universal narrative and filmmaking workflow for one-minute episodic dramas, series, short films, and feature-length live-action stories with Apex continuity.",
+  "interface": {
+    "capabilities": [],
+    "category": "Other",
+    "defaultPrompt": [
+      "Use Apex Micro Drama to write a one-minute episode for my story.",
+      "Use Apex Micro Drama to structure my full-length live-action film."
+    ],
+    "developerName": "Apex Artist",
+    "displayName": "Apex Micro Drama",
+    "longDescription": "Develop dramatic stories, minute-by-minute serial episodes, long-form screenplays, cinematic continuity, and AI-film direction without fixed story, genre, runtime, or aspect-ratio defaults.",
+    "shortDescription": "One-minute dramas to full films with strong continuity"
+  },
+  "keywords": [
+    "screenwriting",
+    "microdrama",
+    "one-minute-drama",
+    "feature-film",
+    "storytelling",
+    "video-continuity"
+  ],
+  "name": "apex-micro-drama",
+  "skills": "./skills",
+  "version": "2.0.0"
+}
