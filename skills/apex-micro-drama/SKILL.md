@@ -95,6 +95,8 @@ If the user specifically requests a rewrite that changes a locked beat, honor it
 - **Direct the listener as well as the speaker.** Show what a character hears, notices, misunderstands, believes, or chooses to hide; make reactions causally justify the next line. Silence counts only when it communicates.
 - A simple blocking gesture or prop action may be the dramatic beat. Intensity need not mean shouting, crying, or frantic cuts.
 - Read dialogue aloud / estimate realistic spoken duration where time matters. Budget reactions, interruptions, breathing, action, ambient sound, subtitles, and editing; never squeeze by relying on unnaturally fast performances.
+- **Fill each AI-generated clip by speech length, not by beat count.** Natural speech runs about 2.5 words per second. As a starting budget, give roughly two-thirds of a dialogue clip to speech and one-third to action and reactions (about 45–55 spoken words for 30 seconds, 23–27 for 15 seconds, 8–10 for 5–6 seconds), with an action or reaction between most lines. A sparsely scripted dialogue clip may be padded with unintended holds; check the actual result. Lower the budget deliberately for whispered, grieving, suspenseful or near-silent scenes; this is a default for generated dialogue clips, not a rule for every scene. Details: `references/continuity-and-production.md` §6a.
+- **State the intended pace in each video prompt.** Choose delivery speed, pauses, movement and cut rhythm for the scene; preserve meaningful silence and continuous takes when they serve it. Use timecoded blocks only when the selected model supports that prompt format; otherwise describe the sequence in concise chronological beats. Keep speech, action and reactions within the clip duration and do not promise exact timing or cuts from prompt text alone.
 - For screenplay output, use consistent scene headings, concise action, correct character names, and performance beats. Do not claim a software-specific screenplay file exists unless created.
 
 ## 8. Character, world, and production continuity (when applicable)
@@ -107,6 +109,8 @@ Maintain a **project-specific continuity record**, not a permanent story templat
 - Order for mutable state: **scripted state change > latest accepted storyboard state > character-lookbook default**. Approved identity references remain authoritative for identity throughout.
 - For AI film production, lock location IDs, door/furniture/window anchors, blocking positions, eyelines, camera axis, prop ownership and observed exit/entry states. Screen-direction changes must be motivated or established.
 - Distinguish unrendered prompt intentions, submitted jobs, completed clips, visually inspected clips, and accepted clips. Never assert a clip's true content without examining it. Generate dependent clips sequentially where continuity requires it; independent tests may run in parallel.
+- **Write prop state, barrier sides and exit destinations into every clip prompt; models do not infer them from earlier clips.** Props: open/closed and what may be visible ("the box stays shut and latched the whole clip; nothing inside is ever visible") until the scripted reveal. Barriers: which side of a counter, glass, door, desk or car each character is on, and where the camera stands ("both stay on the customer side; the camera stays in the lobby and never shoots through the glass"). Exits: the destination ("she pushes through the fire exit onto the street"), not just "she leaves". These are the first things to check on a returned clip.
+- **Pace-test one representative clip before batch generation:** the first clip with the main characters and real dialogue. Check its pace, identities, props and staging, adjust the prompt pattern, then generate the rest.
 
 For detailed set-bible, shot-level blocking cards, emotional continuity, voice tests, and seam audits, use `references/continuity-and-production.md` and the original source reference as needed.
 
@@ -130,7 +134,7 @@ Before approving, test at the appropriate scope:
 3. **Value:** Is something different at episode/scene/sequence/film level appropriate to scale?
 4. **Emotional performance:** Are motives, resistance, and reactions legible and playable?
 5. **Attention and payoff:** Does the opening earn interest, the middle develop it, and the ending pay a promise or intentionally extend it?
-6. **Timing:** Does the script fit the user-selected runtime in real performance, not just reading speed?
+6. **Timing:** Does the script fit the user-selected runtime in real performance, not just reading speed? For generated clips, does each clip's spoken word count match its duration (about 2.5 words per second, with room for action), without squeezing performance or adding filler? Confirm the actual generated timing rather than treating the word budget as a guarantee.
 7. **Canon:** Are protected secrets, character identities, timeline, geography, props, dialogue registers and accepted endings intact?
 8. **Proportion:** Have we avoided trailer compression of a film, padded scenes, artificial cliffhangers, random incident-stacking, and formulaic pacing?
 9. **Production truth:** If rendering, do actual inspection, seam, audio, reference and final-state checks before asserting completion.

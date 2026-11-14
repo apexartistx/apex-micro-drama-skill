@@ -31,10 +31,12 @@ Accepted input state: [actual previous approved final frame or timecode]
 Characters: [identity refs; clothing and injury; exact positions and orientations]
 Camera: [position, direction, frame, lens feel, axis, eyelines]
 Set anchors: [door/furniture/wall/window/prop places]
+Barrier sides: [which side of counter/glass/door/desk/car each character is on; camera side]
 Action: [one filmable action path including physical contact logic]
 Dialogue & performance: [speaker objective, listener interpretation/reaction]
-Props: [owner/hand, transfer, final rest position]
-Expected exit state: [position, emotion, scene direction, unresolved action]
+Speech budget & pace: [spoken word count vs clip seconds; cut rhythm; overlap or pauses]
+Props: [owner/hand, open/closed or visible/hidden state, transfer, final rest position]
+Expected exit state: [position, emotion, scene direction, exit destination, unresolved action]
 Observed output acceptance: [pending/completed/inspected/accepted/rejected]
 Seam questions: [identity, geography, prop, action, audio, timing]
 ```
@@ -55,14 +57,46 @@ When producing a model-facing shot prompt, use concise execution syntax:
 
 ```text
 [Approved project character references and physical location anchors]
+[Pace line: cut rhythm, delivery speed, "no long silent holds" unless stillness is intended]
+[Locks: prop state, which side of each barrier each character and the camera are on]
 [Shot size / camera angle / movement / lens feel appropriate to scene]
-[Visible motivated action and choreography in chronological order]
-[Who speaks, natural dialogue/performance, who listens/reacts]
-[What physically and emotionally remains true at the cut]
+[Chronological beats; timecoded blocks only when the selected model supports that format]
+[Who speaks, natural dialogue/performance, who listens/reacts, within those beats]
+[What physically and emotionally remains true at the cut, including exit destination]
 [Sound/light/format settings only when known and supported]
 ```
 
 Separate character identity, current scene state and an optional illustrative style reference. Never turn a storyboard frame into authoritative stable facial identity. Don't command unsupported camera or audio features as guaranteed.
+
+## 6a. Speech-paced clip budgeting
+
+A sparsely scripted dialogue clip may acquire unintended holds. Use spoken length as a starting estimate alongside the intended action, reactions and emotional rhythm. At about 2.5 spoken words per second and roughly two-thirds speech, these approximate budgets leave room for performance; read aloud or measure a voice test before rendering:
+
+| Clip length | Spoken words (about 2.5 per second, two-thirds speech) | Action / reaction share |
+| --- | --- | --- |
+| 5–6 s | 8–10 | one physical beat or reaction |
+| 10 s | 15–18 | two or three short beats |
+| 15 s | 23–27 | a beat between most lines |
+| 30 s | 45–55 | a beat between most lines, plus an entrance or exit |
+
+Practice:
+
+- Count the spoken words before generating, but do not add dialogue or plot merely to fill a quota. If the scene is shorter, choose a supported shorter duration or plan an editorial trim; deepen the encounter only when it improves the drama.
+- Interleave: line, reaction or action, line. Avoid one long talking block followed by one long action block.
+- State the intended pace and distribute speech and action across the clip. Use timecoded blocks only when the selected model supports them; otherwise use chronological beats. Exact timing and cuts must be checked in the returned video.
+- Deliberately quiet clips (grief, suspense, a held look, a reveal) can run well under budget; then say so in the prompt ("slow, held, deliberate") so silence is a choice, not padding.
+- Run one representative clip first, watch and listen to check its pace and actual timing, and adjust the pattern before generating dependent clips.
+
+## 6b. Locks that must be restated in every clip prompt
+
+Do not assume an independent generation remembers earlier clips. Restate the relevant continuity constraints, alongside accepted references:
+
+- **Prop state:** open or closed, held by whom, what is visible. Keep a reveal hidden until its scripted clip ("the box stays shut and latched; its contents are never visible").
+- **Barrier sides:** which side of a counter, glass, door, desk or vehicle each character is on, and where the camera is ("both stay on the customer side of the counter; the camera stays in the lobby, never behind the glass").
+- **Exit destination:** where a character goes, not only that they leave ("through the fire exit onto the wet street"), or the model may send them back into the set.
+- **Wardrobe and injuries** that changed in an earlier accepted clip.
+
+On every returned clip, check these locks before judging anything else, and regenerate or trim when one breaks.
 
 ## 7. Cost-aware pipeline (only when requested to make video)
 
