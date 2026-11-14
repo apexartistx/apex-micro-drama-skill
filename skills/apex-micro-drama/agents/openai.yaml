@@ -1,0 +1,6 @@
+interface:
+  display_name: "Apex Micro Drama — Universal Film & Series"
+  short_description: "One-minute dramas through full feature films, with continuity"
+  default_prompt: "Use $apex-micro-drama for this project's chosen scale—one-minute episode, series, short film, or full-length live-action film. Preserve my canon, timing, and format without adding default plots."
+policy:
+  allow_implicit_invocation: true
