@@ -96,7 +96,7 @@ If the user specifically requests a rewrite that changes a locked beat, honor it
 - A simple blocking gesture or prop action may be the dramatic beat. Intensity need not mean shouting, crying, or frantic cuts.
 - Read dialogue aloud / estimate realistic spoken duration where time matters. Budget reactions, interruptions, breathing, action, ambient sound, subtitles, and editing; never squeeze by relying on unnaturally fast performances.
 - **Fill each AI-generated clip by speech length, not by beat count.** Natural speech runs about 2.5 words per second. As a starting budget, give roughly two-thirds of a dialogue clip to speech and one-third to action and reactions (about 45–55 spoken words for 30 seconds, 23–27 for 15 seconds, 8–10 for 5–6 seconds), with an action or reaction between most lines. A sparsely scripted dialogue clip may be padded with unintended holds; check the actual result. Lower the budget deliberately for whispered, grieving, suspenseful or near-silent scenes; this is a default for generated dialogue clips, not a rule for every scene. Details: `references/continuity-and-production.md` §6a.
-- **State the intended pace in each video prompt.** Choose delivery speed, pauses, movement and cut rhythm for the scene; preserve meaningful silence and continuous takes when they serve it. Use timecoded blocks only when the selected model supports that prompt format; otherwise describe the sequence in concise chronological beats. Keep speech, action and reactions within the clip duration and do not promise exact timing or cuts from prompt text alone.
+- **State the intended pace in each video prompt.** Choose delivery speed, pauses, movement and cut rhythm for the scene; preserve meaningful silence and continuous takes when they serve it. Timecoded blocks (0–4s, 4–10s, …) can help a model spread dialogue and action across a longer clip; use them when the selected model follows them, confirmed on a test clip, and otherwise describe the sequence in concise chronological beats. Keep speech, action and reactions within the clip duration and do not promise exact timing or cuts from prompt text alone.
 - For screenplay output, use consistent scene headings, concise action, correct character names, and performance beats. Do not claim a software-specific screenplay file exists unless created.
 
 ## 8. Character, world, and production continuity (when applicable)
@@ -114,13 +114,14 @@ Maintain a **project-specific continuity record**, not a permanent story templat
 
 For detailed set-bible, shot-level blocking cards, emotional continuity, voice tests, and seam audits, use `references/continuity-and-production.md` and the original source reference as needed.
 
-## 9. Tool-agnostic work across ChatGPT and Codex
+## 9. Tool-agnostic work across Claude, ChatGPT and Codex
 
-This is **an instruction skill**, not a provider integration or an automatic video generator. Use whatever tools are *actually available* in the current ChatGPT/Codex environment. Never fabricate a generation job, reference identifier, API call, footage inspection, or uploaded asset.
+This is **an instruction skill**, not a provider integration or an automatic video generator. Use whatever tools are *actually available* in the current environment (Claude, ChatGPT, or Codex). Never fabricate a generation job, reference identifier, API call, footage inspection, or uploaded asset.
 
+- In **Claude** (claude.ai, the desktop app, or Claude Code), load this skill from the user's installed skills; use it for writing, planning and analysis, and use connected tools (such as a video-generation connector, file access or a browser) only when they are present and authorized. Do not assume access to other apps or past conversations unless they are supplied or retrieved.
 - In **ChatGPT Chat/Work**, perform writing, analysis, and planning in the conversation. Use attachments/connected tools only when present and authorized. When not installed as a shared plugin, users can paste the compact Chat prompt or attach this SKILL.md with necessary references.
 - In **Codex desktop/CLI/IDE**, load this `SKILL.md` from an installed skill or plugin; work with real repository/project files and execute file, conversion, and QA steps when tools/permissions permit. Project files such as `project-canon.md`, `scenes/`, `scripts/`, and `storyboard/` are suggestions, not automatic prerequisites. Never modify unrelated repo material.
-- Both surfaces should make the **same story decisions** from the same inputs. Tool capability changes the execution path, not story canon or artistic priorities.
+- All surfaces should make the **same story decisions** from the same inputs. Tool capability changes the execution path, not story canon or artistic priorities.
 - For project work, never confuse a sample scene in the skill with an active user's story, nor assume access to past chats or accepted assets unless supplied/retrieved.
 
 ## 10. Output selection, working notes, and quality gate
