@@ -25,8 +25,8 @@ The skill follows the project's chosen genre, characters, runtime, language, for
 
 ### 2.1.0
 
-- Speech-paced clips: budget each generated clip by spoken length (about 2.5 words per second; roughly 45–60 words for 30 seconds), so models don't pad scenes with silent holds.
-- Pace lines and timecoded blocks in every video prompt.
+- Speech-paced clips: budget each generated clip by spoken length (about 2.5 words per second; roughly 45–55 words for 30 seconds as a starting estimate), leaving room for action and reactions without adding filler.
+- Scene-appropriate pacing in video prompts, with timecoded blocks only where supported by the selected model.
 - Locks restated in every clip prompt: prop state, which side of a barrier each character and the camera are on, and exit destinations.
 - Pace-test one representative clip before batch generation.
 - Blocking card and prompt template updated with these fields; timing quality check covers clip word counts.
