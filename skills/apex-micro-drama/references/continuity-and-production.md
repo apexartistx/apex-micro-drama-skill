@@ -60,8 +60,8 @@ When producing a model-facing shot prompt, use concise execution syntax:
 [Pace line: cut rhythm, delivery speed, "no long silent holds" unless stillness is intended]
 [Locks: prop state, which side of each barrier each character and the camera are on]
 [Shot size / camera angle / movement / lens feel appropriate to scene]
-[Timecoded blocks (0-4s, 4-10s, ...): visible motivated action and choreography in order]
-[Who speaks, natural dialogue/performance, who listens/reacts, inside those blocks]
+[Chronological beats; timecoded blocks only when the selected model supports that format]
+[Who speaks, natural dialogue/performance, who listens/reacts, within those beats]
 [What physically and emotionally remains true at the cut, including exit destination]
 [Sound/light/format settings only when known and supported]
 ```
@@ -70,26 +70,26 @@ Separate character identity, current scene state and an optional illustrative st
 
 ## 6a. Speech-paced clip budgeting
 
-Generated video models fill a requested duration whether or not the script does. If a 30-second clip holds four short lines, the model stretches it with long stares and silent holds, and the scene plays slow. Budget each dialogue clip from its spoken length:
+A sparsely scripted dialogue clip may acquire unintended holds. Use spoken length as a starting estimate alongside the intended action, reactions and emotional rhythm. At about 2.5 spoken words per second and roughly two-thirds speech, these approximate budgets leave room for performance; read aloud or measure a voice test before rendering:
 
 | Clip length | Spoken words (about 2.5 per second, two-thirds speech) | Action / reaction share |
 | --- | --- | --- |
-| 5–6 s | 10–15 | one physical beat or reaction |
-| 10 s | 15–20 | two or three short beats |
-| 15 s | 25–35 | a beat between most lines |
-| 30 s | 45–60 | a beat between most lines, plus an entrance or exit |
+| 5–6 s | 8–10 | one physical beat or reaction |
+| 10 s | 15–18 | two or three short beats |
+| 15 s | 23–27 | a beat between most lines |
+| 30 s | 45–55 | a beat between most lines, plus an entrance or exit |
 
 Practice:
 
-- Count the words of each clip's dialogue before generating; deepen the same encounter (motive, resistance, listener reactions) rather than adding plot to reach the budget.
+- Count the spoken words before generating, but do not add dialogue or plot merely to fill a quota. If the scene is shorter, choose a supported shorter duration or plan an editorial trim; deepen the encounter only when it improves the drama.
 - Interleave: line, reaction or action, line. Avoid one long talking block followed by one long action block.
-- Write the pace into the prompt and divide it into timecoded blocks so the model places dialogue across the full clip.
+- State the intended pace and distribute speech and action across the clip. Use timecoded blocks only when the selected model supports them; otherwise use chronological beats. Exact timing and cuts must be checked in the returned video.
 - Deliberately quiet clips (grief, suspense, a held look, a reveal) can run well under budget; then say so in the prompt ("slow, held, deliberate") so silence is a choice, not padding.
-- Run one representative clip first, check pace by watching or transcribing it, and adjust the pattern before generating dependent clips.
+- Run one representative clip first, watch and listen to check its pace and actual timing, and adjust the pattern before generating dependent clips.
 
 ## 6b. Locks that must be restated in every clip prompt
 
-Each generation starts without memory of earlier clips. Restate, in plain words, every time:
+Do not assume an independent generation remembers earlier clips. Restate the relevant continuity constraints, alongside accepted references:
 
 - **Prop state:** open or closed, held by whom, what is visible. Keep a reveal hidden until its scripted clip ("the box stays shut and latched; its contents are never visible").
 - **Barrier sides:** which side of a counter, glass, door, desk or vehicle each character is on, and where the camera is ("both stay on the customer side of the counter; the camera stays in the lobby, never behind the glass").
