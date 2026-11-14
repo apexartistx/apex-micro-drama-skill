@@ -1,6 +1,6 @@
 # Apex Micro Drama
 
-Version **2.0.0** — the Apex Artist instruction skill for dramatic storytelling and film production, from one-minute serial episodes to short films, longer series, and full-length live-action-style films.
+Version **2.1.0** — the Apex Artist instruction skill for dramatic storytelling and film production, from one-minute serial episodes to short films, longer series, and full-length live-action-style films.
 
 ## Contents
 
@@ -21,6 +21,16 @@ Example requests:
 
 The skill follows the project's chosen genre, characters, runtime, language, format, and approved canon. It provides writing, planning, direction, and quality guidance; generating or editing media requires separately available tools and authorization.
 
+## Changelog
+
+### 2.1.0
+
+- Speech-paced clips: budget each generated clip by spoken length (about 2.5 words per second; roughly 45–60 words for 30 seconds), so models don't pad scenes with silent holds.
+- Pace lines and timecoded blocks in every video prompt.
+- Locks restated in every clip prompt: prop state, which side of a barrier each character and the camera are on, and exit destinations.
+- Pace-test one representative clip before batch generation.
+- Blocking card and prompt template updated with these fields; timing quality check covers clip word counts.
+
 ## Source
 
-This repository preserves the installed Apex Micro Drama 2.0.0 package. Skill and manifest files are copied without changes. No project footage, account credentials, or channel research files are included.
+Version 2.0.0 preserved the installed Apex Micro Drama package unchanged; 2.1.0 adds the pacing and continuity-lock guidance listed above. No project footage, account credentials, or channel research files are included.
