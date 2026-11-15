@@ -60,7 +60,7 @@ When producing a model-facing shot prompt, use concise execution syntax:
 [Pace line: cut rhythm, delivery speed, "no long silent holds" unless stillness is intended]
 [Locks: prop state, which side of each barrier each character and the camera are on]
 [Shot size / camera angle / movement / lens feel appropriate to scene]
-[Chronological beats; timecoded blocks only when the selected model supports that format]
+[Chronological beats; timecoded blocks when the selected model follows them (check on a test clip)]
 [Who speaks, natural dialogue/performance, who listens/reacts, within those beats]
 [What physically and emotionally remains true at the cut, including exit destination]
 [Sound/light/format settings only when known and supported]
@@ -83,7 +83,7 @@ Practice:
 
 - Count the spoken words before generating, but do not add dialogue or plot merely to fill a quota. If the scene is shorter, choose a supported shorter duration or plan an editorial trim; deepen the encounter only when it improves the drama.
 - Interleave: line, reaction or action, line. Avoid one long talking block followed by one long action block.
-- State the intended pace and distribute speech and action across the clip. Use timecoded blocks only when the selected model supports them; otherwise use chronological beats. Exact timing and cuts must be checked in the returned video.
+- State the intended pace and distribute speech and action across the clip. Timecoded blocks help when the selected model follows them (check on a test clip); otherwise use chronological beats. Exact timing and cuts must be checked in the returned video.
 - Deliberately quiet clips (grief, suspense, a held look, a reveal) can run well under budget; then say so in the prompt ("slow, held, deliberate") so silence is a choice, not padding.
 - Run one representative clip first, watch and listen to check its pace and actual timing, and adjust the pattern before generating dependent clips.
 

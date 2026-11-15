@@ -1,6 +1,6 @@
 # Apex Micro Drama
 
-Version **2.1.0** — the Apex Artist instruction skill for dramatic storytelling and film production, from one-minute serial episodes to short films, longer series, and full-length live-action-style films.
+Version **2.1.1** — the Apex Artist instruction skill for dramatic storytelling and film production, from one-minute serial episodes to short films, longer series, and full-length live-action-style films.
 
 ## Contents
 
@@ -11,7 +11,9 @@ Version **2.1.0** — the Apex Artist instruction skill for dramatic storytellin
 
 ## Use
 
-For a local skill installation, copy the complete `skills/apex-micro-drama` directory into your Codex skills directory, retaining its references and agents subdirectories. Start a fresh session if needed for discovery.
+- **Claude:** ZIP the `skills/apex-micro-drama` folder, preserving `SKILL.md` and its `references` and `agents` subdirectories, then upload the ZIP through Customize > Skills > Create skill > Upload a skill and enable it. For a local Claude Code installation, place the complete folder in your Claude Code skills directory. Start a new session if needed for discovery.
+- **Codex:** copy the complete `skills/apex-micro-drama` directory into your Codex skills directory, retaining its references and agents subdirectories. Start a fresh session if needed for discovery.
+- **ChatGPT:** install the plugin, or attach `SKILL.md` with the references it needs.
 
 Example requests:
 
@@ -22,6 +24,11 @@ Example requests:
 The skill follows the project's chosen genre, characters, runtime, language, format, and approved canon. It provides writing, planning, direction, and quality guidance; generating or editing media requires separately available tools and authorization.
 
 ## Changelog
+
+### 2.1.1
+
+- Claude added to the tool-agnostic section and to the install instructions.
+- Timecoded blocks: use them when the selected model follows them, confirmed on a test clip, instead of only when a model formally documents them.
 
 ### 2.1.0
 
